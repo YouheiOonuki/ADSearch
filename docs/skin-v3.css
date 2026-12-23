@@ -271,11 +271,11 @@ html .v3-read > details.card[open] > summary { border-bottom: 0; margin-bottom: 
 /* 一覧の行: 名前（下線つき・18px）。行の間は 1px の線 */
 .v3-read > .card > .calc-list { border-top: 0; }
 html .v3-read .calc-list .name { font-size: 18px; color: inherit; }
-html .v3-read .calc-list { display: block; padding: 0; }
+html .v3-read .calc-list { display: block; padding: 0; list-style: none; }
 html .v3-read .calc-list > li { margin: 0; border-bottom: 1px solid var(--border); }
-html .v3-read .calc-list > li > a { display: block; border: 0; border-radius: 0; padding: 12px 0; background: none; }
-html .v3-read .calc-list .name { font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-html .v3-read .calc-list .desc { font-size: 15px; }
+html .v3-read .calc-list > li > a { display: block; border: 0; border-radius: 0; padding: 12px 0; background: none; color: inherit; text-decoration: none; }
+html .v3-read .calc-list .name { display: block; font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+html .v3-read .calc-list .desc { display: block; margin-top: 4px; font-size: 15px; color: var(--muted); }
 .v3-read > .card > ul:not([class]) { padding-left: 1.3rem; }
 /* 961px 未満は 1 列: 題と見出しを 1 段小さく（長い題が 2 行に収まる） */
 @media (max-width: 960px) {
