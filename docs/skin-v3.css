@@ -213,6 +213,8 @@ html .v3-read summary h3 { margin: 0; }
 .v3-read :is(p, li, dd):not(.link-row) { word-break: normal; line-break: strict; }
 .v3-read :is(p, li, dd) { text-wrap-style: pretty; }
 .v3-read :is(p, li, dd) > code { font-family: inherit; }   /* 式の字も本文の字で */
+html .v3-read :is(code, pre, small, sup) { font-size: 15px; }   /* 読み物の枠の中の字は 15px より小さくしない */
+.v3-read sup { line-height: 1; }
 .v3-read time { white-space: nowrap; }
 html .v3-read .card :is(ul, ol) { margin: 6px 0 12px; }
 .v3-read li + li { margin-top: 6px; }
@@ -287,6 +289,16 @@ html .v3-read .calc-list .desc { font-size: 15px; }
 @media (max-width: 1100px) {
   html .v3-read .tbl :is(th, td) { font-size: 15px; line-height: 1.5; padding-inline: 3px; }
 }
+/* いちばん狭い幅だけ入らない表（.slim）: 同じく、行の名を上の段に出して、値を下に並べる */
+@media screen and (max-width: 374px) {
+  .v3-read .slim, .v3-read .slim :is(tbody, tr) { display: block; }
+  .v3-read .slim thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .v3-read .slim tr { padding: 8px 0; border-bottom: 1px solid var(--border); }
+  html .v3-read .tbl.slim tbody :is(th, td) { display: block; border: 0; padding: 2px 0; text-align: left; }
+  .v3-read .slim caption { display: block; }
+  .v3-read .slim tbody tr > :first-child { font-weight: 700; }
+  .v3-read .slim td[data-l]::before { content: attr(data-l); margin-right: 10px; color: var(--muted); }
+}
 /* 字と式の表（.stack）: 列が入らない幅では、行ごとに 名 → 「列の名と中身」（td の data-l）を縦に並べる */
 .v3-read .stack td { overflow-wrap: anywhere; }
 @media screen and (max-width: 1100px) {
@@ -294,7 +306,9 @@ html .v3-read .calc-list .desc { font-size: 15px; }
   .v3-read .stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .v3-read .stack tr { padding: 10px 0; border-bottom: 1px solid var(--border); }
   html .v3-read .stack tbody :is(th, td) { display: block; border: 0; padding: 2px 0; font-size: 15px; text-align: left; white-space: normal; overflow-wrap: anywhere; }
-  .v3-read .stack td[data-l]::before { content: attr(data-l); margin-right: 10px; font-size: 14px; color: var(--muted); }
+  .v3-read .stack caption { display: block; }
+  .v3-read .stack tbody tr > :first-child { font-weight: 700; }
+  .v3-read .stack td[data-l]::before { content: attr(data-l); margin-right: 10px; color: var(--muted); }
 }
 /* 数字が 4 列の表（.pairs）: 狭い幅では、名前の行の下に「名と額」の組を 2 つずつ */
 @media screen and (max-width: 800px) {
@@ -304,12 +318,12 @@ html .v3-read .calc-list .desc { font-size: 15px; }
   html .v3-read .pairs tbody :is(th, td) { border: 0; padding: 4px 0; font-size: 15px; }
   .v3-read .pairs tbody th { grid-column: 1 / -1; }
   html .v3-read .tbl.pairs tbody td { text-align: left; }
-  .v3-read .pairs td::before { content: attr(data-l); display: block; font-size: 14px; color: var(--muted); }
+  .v3-read .pairs td::before { content: attr(data-l); display: block; color: var(--muted); }
 }
 /* いちばん狭い幅は、横に送らない事が先。折るのは見出しと文の側で、額（.v3-nb・.num）は折らない */
 @media (max-width: 374px) {
   .v3-read :is(th, td) { word-break: normal; hyphens: auto; }
-  html .v3-read :is(.tbl, .src) :is(th, td) { font-size: 14px; padding-inline: 2px; }
+  html .v3-read :is(.tbl, .src) :is(th, td) { padding-inline: 2px; }
   html .v3-read .tbl.num:not(.pairs) :is(th, td) { padding-inline: 0; }
   html .v3-read .tbl.num:not(.pairs) :is(th, td) + :is(th, td) { padding-left: 4px; }
   html .v3-read .tbl.num.names:not(.pairs) :is(th, td) + :is(th, td) { padding-left: 8px; }
