@@ -54,7 +54,7 @@ html body h2 { font-size: 26px; line-height: var(--lh-tight); }
 .v3-head .yt-empty a { display: inline-flex; align-items: center; min-height: var(--tap); }
 
 /* 画面の script が数字を入れ終わるまで見せない（読み込みのずれを出さない。印は頁の <head> の js-loading） */
-.js-loading :is(.v3-tool, .v3-read) { visibility: hidden; }
+.js-loading :is(.v3-tool, .v3-read, .v3-make) { visibility: hidden; }
 
 /* 道具の頁: 左に h1 と入力、右に答えの面 */
 .v3-tool h1 { font-size: clamp(30px, 3.3vw, 46px); line-height: 1.22; letter-spacing: -0.02em; }
@@ -356,6 +356,74 @@ html .v3-read .calc-list .desc { display: block; margin-top: 4px; font-size: 15p
 
 /* 途中で折らないひとかたまり */
 .v3-nb { white-space: nowrap; }
+
+/* 出力を作る画面（印刷・変換。main.v3-make）: 題と面（出来上がる物の 1 行 .v3-made、添える 1 行 .v3-by、主のボタン 1 つ）→ 主な入力（.v3-set）→ 出来上がりの見本（.v3-sample）→ 折りたたみの設定（.v3-fold）→ そのほか（.v3-rest）。
+   800px 以上は、左に入力と設定、右に見本。面は上の幅いっぱい。狭い幅では面の下に入力が来るので、面の高さは中の字が替わっても変えない（打つ間に欄が動かない） */
+@media screen {
+  .v3-make > h1 { background: var(--field); color: #ffffff; font-size: 19px; line-height: 1.45; padding: 14px var(--gut) 0; }
+  .v3-make .v3-out { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 40px; padding: 4px var(--gut) 20px; }
+  .v3-make .v3-say2 { min-height: 68px; min-width: 0; }
+  .v3-make .v3-made { font-size: min(28px, 7.4vw); font-weight: 700; line-height: 1.35; letter-spacing: -0.02em; }
+  .v3-make .v3-made > span { display: inline-block; }
+  .v3-make .v3-made[data-len="m"] { font-size: min(24px, 6.3vw); line-height: 1.6; }   /* 全角 11〜14 字 */
+  .v3-make .v3-made[data-len="l"] { font-size: min(17px, 4.4vw); line-height: 1.4; }   /* それより長い時 */
+  .v3-make .v3-made[data-len="t"] { font-size: 18px; line-height: 1.5; letter-spacing: 0; }   /* 出来上がる物が無い時の文 */
+  .v3-make .v3-out .v3-by { font-size: 18px; font-weight: 700; line-height: 1.6; }
+  /* 面の中の主のボタン: 白い地に面の色の字 */
+  .v3-make .v3-out .btn-primary { flex: 1 1 100%; min-height: 52px; font-size: 18px; background: #ffffff; border-color: #ffffff; color: var(--field); }
+  html .v3-make .v3-out .btn-primary:disabled { opacity: 1; background: none; border-color: rgb(255 255 255 / 20%); color: rgb(255 255 255 / 45%); cursor: default; }
+  html .v3-make .is-example .result-big::before, html .v3-make .is-example.v3-out .result-big::before { border-color: #ffffff; color: #ffffff; letter-spacing: 0; }   /* 例の印 */
+  .v3-make .v3-sample { background: var(--bg-2); padding: 20px var(--gut) 16px; }
+  .v3-make .v3-set { padding: 20px var(--gut) 4px; }
+  .v3-make .v3-fold { padding: 0 var(--gut); }
+  .v3-make .v3-rest { padding: 0 var(--gut) 40px; }
+}
+.v3-make :is(.v3-out, .v3-sample):focus { outline: none; }
+html .v3-make .card { margin: 0; border: 0; border-radius: 0; }
+html .v3-make :is(.v3-set, .v3-fold) .card { background: none; padding: 0; }
+.v3-make fieldset { border: 0; min-width: 0; }
+html .v3-make .v3-set select.wide { width: 100%; max-width: none; height: 56px; font-weight: 700; }
+.v3-make .v3-f { border-top: 0; padding: 0 0 16px; }
+.v3-make .v3-fold .v3-opts { border-bottom: 0; }
+.v3-make .v3-end p { margin: 0; }
+.v3-make .v3-end a { display: inline-flex; align-items: center; min-height: var(--tap); }
+/* 紙の見本: 暗い表示でも白い地に黒い字。長い表は、狭い幅では途中まで（.is-more は .is-cut の間だけ隠す） */
+.v3-paper { --text: #14181b; --muted: #4d565d; --border: #6b7782; background: #ffffff; color: #14181b; padding: 20px 14px; overflow-x: auto; word-break: keep-all; overflow-wrap: normal; }
+.v3-paper .v3-side { display: none; }
+.v3-paper.is-wide .v3-side { display: block; position: sticky; left: 0; font-size: 15px; color: var(--muted); }   /* 表が入らない時だけ: 横に続く印 */
+@media screen and (max-width: 799.98px) {
+  .v3-paper { padding: 20px 10px; }
+  .v3-paper.is-cut .is-more { display: none; }
+}
+/* 暗い表示: 墨の面が、ページの地に溶けない色 */
+@media screen and (prefers-color-scheme: dark) { html:not([data-field]):has(.v3-make) { --field: #323d45; } }
+/* この形のページの、紙に出す物（body の直下の .print-area）は、皮を替えても字体・行の高さを変えない（見出しの太さは、各ページの css が .print-area の中で持つ） */
+html body:has(> .v3-make) > .print-area { --lh-body: 1.7; --lh-tight: 1.4; font: 400 1rem/1.7 "Noto Sans JP", "Noto Sans CJK JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif; font-variant-numeric: tabular-nums; word-break: normal; overflow-wrap: normal; }
+@media screen and (min-width: 800px) {
+  .v3-make { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); grid-template-rows: auto auto auto auto 1fr; align-items: start; }
+  .v3-make > form { display: contents; }
+  .v3-make :is(h1, .v3-out) { grid-column: 1 / -1; }
+  .v3-make :is(.v3-set, .v3-fold, .v3-rest) { grid-column: 1; padding-right: clamp(20px, 4vw, 64px); }
+  .v3-make .v3-set { padding-top: 28px; }
+  .v3-make .v3-sample { grid-column: 2; grid-row: 3 / span 3; align-self: stretch; padding: 28px var(--gut) 40px clamp(20px, 4vw, 64px); }
+  .v3-make .v3-paper { padding: 32px 28px; }
+  .v3-make .v3-more { display: none; }
+  .v3-make .v3-out .btn-primary { flex: none; min-width: 220px; min-height: 60px; font-size: 20px; }
+}
+@media screen and (min-width: 961px) {
+  .v3-make .v3-say2 { min-height: 88px; }
+  .v3-make > h1 { font-size: 22px; padding-top: 18px; }
+  .v3-make .v3-out { padding: 2px var(--gut) 20px; }
+  .v3-make .v3-made, .v3-make .v3-made[data-len="m"] { font-size: clamp(36px, 3.4vw, 44px); line-height: 1.3; }
+  .v3-make .v3-made[data-len="l"] { font-size: 30px; line-height: 1.4; }
+  .v3-make .v3-made[data-len="t"] { font-size: 26px; }
+}
+/* 面が画面の外へ出た間の 1 行: 左に出来上がる物、右に主のボタンの名。広い幅でも出す */
+html:has(.v3-make) { scroll-padding-top: 64px; }
+html body:has(> .v3-make) .fixed-bar.v3-pin:not([hidden]) { display: block; }
+html .fixed-bar.v3-pin > button { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; height: 56px; padding: 0 var(--gut); border: 0; border-radius: 0; background: none; color: #ffffff; font-size: 18px; text-align: left; white-space: nowrap; outline-offset: -4px; }
+.v3-pin > button > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.v3-pin > button > b { flex: none; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 
 /* 答えの面が画面の外へ出た間、上端に貼り付く数字 1 行 */
 html .fixed-bar.v3-pin { position: fixed; top: var(--v3-top, 0px); bottom: auto; left: 0; right: 0; z-index: 50; height: 56px; padding: 0; border: 0; background: var(--field); color: #ffffff; }
