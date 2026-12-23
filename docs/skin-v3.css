@@ -1,0 +1,586 @@
+/* yorozu-common v3 の皮「答えが主役」（yorozu-plans DESIGN.md 1 章・3.4・4.2・7・8 章、SCREEN.md 1.1「v3 の頁」。D2012〜D2019）
+   当てるのは、このファイルを読む頁だけ（読む事が印。v2 の土台と皮の後、その頁の style.css の後に <link> で読む）。v2 の 2 つのファイルは変えない。
+   正本は youheioonuki.github.io の tools/common/v3/skin-v3.css。各ツールの skin-v3.css はその写し（tools/sync-common.mjs で配る。手で直さない）。
+   分野の色は data-field（<html> に 1 つ。トップだけは面と節がそれぞれ持つ）。無い頁は墨 */
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff; --bg-2: #f1f3f5; --card: #ffffff; --text: #14181b; --muted: #4d565d;
+  --border: #cfd5da; --input-border: #6b7782; --error: #ce0000; --ok: #197a4b;
+  --field: #14181b; --field-ink: #14181b; --on-accent: #ffffff; --ink: #14181b; --ex: #6b7680;
+  --font-ui: "BIZ UDPGothic", "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", Meiryo, sans-serif;
+  --lh-body: 1.65; --lh-tight: 1.35; --radius: 4px; --fs-s: 0.9375rem;
+  --gut: clamp(20px, 4.4vw, 72px);
+}
+[data-field="shinkoku"] { --field: #0b5c4a; --field-ink: #0b5c4a; }
+[data-field="kyufu"] { --field: #8a4b00; --field-ink: #8a4b00; }
+[data-field="kakei"] { --field: #9c2f22; --field-ink: #9c2f22; }
+[data-field="jumin"] { --field: #1f3f8f; --field-ink: #1f3f8f; }
+[data-field="kigen"] { --field: #5b3a86; --field-ink: #5b3a86; }
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15191d; --bg-2: #1f262c; --card: #15191d; --text: #e8ecef; --muted: #a8b3bc;
+    --border: #2f373e; --input-border: #7a8792; --error: #ff8a7a; --ok: #6fcf97; --field-ink: #e8ecef; --on-accent: #15191d; --ex: #8b969f;
+  }
+  [data-field="shinkoku"] { --field-ink: #7fd1b9; }
+  [data-field="kyufu"] { --field-ink: #e8b06a; }
+  [data-field="kakei"] { --field-ink: #f0a295; }
+  [data-field="jumin"] { --field-ink: #9db4f5; }
+  [data-field="kigen"] { --field-ink: #c4a8ea; }
+}
+:root, [data-field] { --accent: var(--field-ink); --accent-soft: color-mix(in srgb, var(--field-ink) 10%, var(--bg)); }
+
+html body { font-size: 17px; font-weight: 400; word-break: auto-phrase; overflow-wrap: anywhere; }
+html body :is(h1, h2, h3, legend, b, strong, th, button, summary, label) { font-weight: 700; }
+html body a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+@media (hover: hover) { html body a:hover { text-decoration-thickness: 3px; } }
+html body h2 { font-size: 26px; line-height: var(--lh-tight); }
+
+/* 頭: 左にサイトの名、中に探す窓、右に English（全頁で同じ） */
+.v3-head { display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(0, 520px) minmax(max-content, 1fr); align-items: center; gap: 32px; padding: 18px var(--gut); min-height: 88px; }
+.v3-head > a { display: inline-flex; align-items: center; min-height: var(--tap); min-width: var(--tap); }
+.v3-head .v3-logo { justify-self: start; white-space: nowrap; font-weight: 700; font-size: 20px; text-decoration: none; }
+.v3-head .v3-lang { white-space: nowrap; justify-self: end; justify-content: flex-end; font-size: 15px; }
+.v3-head .yt-search { position: relative; margin: 0; padding: 0; }
+.v3-head .yt-row { display: flex; gap: 0; height: 52px; border: 2px solid var(--text); border-radius: var(--radius); overflow: hidden; }
+.v3-head .yt-row input { flex: 1; min-width: 0; min-height: 0; height: 100%; border: 0; border-radius: 0; padding: 0 16px; font-size: 17px; background: none; outline-offset: -4px; }
+.v3-head .yt-row .yt-go { flex: none; min-height: 0; height: 100%; border: 0; border-radius: 0; padding: 0 22px; font-size: 17px; font-weight: 700; background: var(--text); color: var(--bg); cursor: pointer; outline-offset: -6px; }
+.v3-head [role="listbox"] { position: absolute; z-index: 60; left: 0; right: 0; top: 100%; margin: 4px 0 0; padding: 0; list-style: none; background: var(--bg); border: 2px solid var(--text); border-radius: var(--radius); max-height: 60vh; overflow-y: auto; }
+.v3-head [role="option"] { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; min-height: var(--tap); padding: 10px 16px; color: var(--text); text-decoration: none; }
+.v3-head [role="option"] strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.v3-head [role="option"] span { font-size: 15px; color: var(--muted); }
+.v3-head [role="option"][aria-selected="true"] { background: var(--bg-2); border-left: 4px solid var(--text); padding-left: 12px; }
+.v3-head .yt-near-h { padding: 10px 16px 4px; font-size: 15px; font-weight: 700; color: var(--muted); border-top: 1px solid var(--border); }
+.v3-head .yt-empty { margin: 4px 0 0; }
+.v3-head .yt-empty a { display: inline-flex; align-items: center; min-height: var(--tap); }
+
+/* 画面の script が数字を入れ終わるまで見せない（読み込みのずれを出さない。印は頁の <head> の js-loading） */
+.js-loading :is(.v3-tool, .v3-read) { visibility: hidden; }
+
+/* 道具の頁: 左に h1 と入力、右に答えの面 */
+.v3-tool h1 { font-size: clamp(30px, 3.3vw, 46px); line-height: 1.22; letter-spacing: -0.02em; }
+.v3-tool h1 span { display: inline-block; }
+.v3-tool fieldset.v3-in { border: 0; min-width: 0; }
+
+/* 答えの面 */
+.v3-out { background: var(--field); color: #ffffff; }
+.v3-out:focus { outline: none; }
+.v3-out :is(p, dt) { font-size: 18px; color: #ffffff; }
+.v3-lead > span { display: inline-block; }
+.v3-lead > .v3-cond { display: inline; word-break: keep-all; }
+.v3-lead > .v3-cond + span { display: block; font-weight: 700; }   /* 何の額か（戻る見込み・足りない見込み）。条件とは別の行 */
+.v3-num { --k: 1; }
+html .v3-out .v3-num { font-size: calc(clamp(60px, 8.6vw, 132px) * var(--k)); font-weight: 700; line-height: 1.02; letter-spacing: -0.045em; white-space: nowrap; margin: 4px 0 24px; }
+.v3-num small { font-size: 0.32em; letter-spacing: 0; margin-left: 0.12em; }
+.v3-num[data-len="m"] { --k: 0.76; }
+.v3-num[data-len="l"] { --k: 0.6; }
+html .v3-out .v3-num[data-len="w"] { --k: 0.8; letter-spacing: 0; line-height: 1.2; }   /* 答えが語・日付 1 つの頁（全角 5 字の幅まで。ScreenV3.word）。数字と同じ大きさ */
+.v3-num[data-len="t"] { --k: 0.5; letter-spacing: 0; }   /* 数字でない答え（対象外・過不足なし） */
+html .v3-out .v3-next { font-size: 20px; line-height: 1.6; }
+html .v3-out .v3-second { font-size: 20px; line-height: 1.5; margin-bottom: 8px; }   /* 2 つ目の答え（大きい数字は 1 つ） */
+.v3-next > span { display: inline-block; }
+.v3-next span span { white-space: pre-wrap; }
+.v3-next b { font-size: 1.25em; white-space: nowrap; }
+.v3-next .next-back { white-space: nowrap; }   /* 額とその後の字: 折るのは額の前でだけ */
+/* 帯の幅は本当の割合（ScreenV3.bar）。2 つ目の字はいつも帯の下（割合が変わっても帯が動かない）。1 つ目の字は、入らない時だけ is-out が付いて下へ出る */
+.v3-bar { display: flex; position: relative; margin-bottom: 40px; }
+.v3-bar > div { min-height: 92px; min-width: 0; display: flex; align-items: flex-end; }
+.v3-bar p { white-space: nowrap; padding: 10px 14px; }
+.v3-out .v3-bar p { color: inherit; }
+.v3-bar :is(span, b) { display: block; }
+.v3-out .v3-bar > :is(.is-out, :last-child) p { position: absolute; top: calc(100% + 6px); left: 0; padding: 0; color: #ffffff; }
+.v3-out .v3-bar > :last-child p { left: auto; right: 0; }
+/* 2 つとも下で、1 行に並ばない時（狭い幅で利息が大半の時）だけ 2 行 */
+.v3-bar.is-two { margin-bottom: 68px; }
+.v3-out .v3-bar.is-two > :last-child p { top: calc(100% + 34px); }
+.v3-bar > :is(.is-out, :last-child) :is(span, b) { display: inline; }
+.v3-bar > :is(.is-out, :last-child) b { margin-left: 8px; }
+.v3-bar > div:first-child { background: #ffffff; color: var(--field); }
+.v3-bar > div:last-child { background: #ecece9; background: color-mix(in srgb, var(--field) 30%, #ffffff); color: var(--ink); }
+.v3-bar span { font-size: 15px; font-weight: 700; line-height: 1.4; }
+.v3-bar b { font-size: 22px; line-height: 1.2; }
+.v3-rows > summary { font-size: 18px; min-height: var(--tap); display: flex; align-items: center; justify-content: space-between; border-top: 1px solid rgb(255 255 255 / 40%); cursor: pointer; list-style: none; }
+.v3-rows > summary::-webkit-details-marker { display: none; }
+.v3-rows > summary::after, .v3-opt > summary::after { content: "＋" / ""; font-weight: 700; }
+.v3-rows[open] > summary::after, .v3-opt[open] > summary::after { content: "−" / ""; }
+/* 額は折らず、名前の側を折る */
+.v3-rows dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+.v3-rows :is(dt, dd) { padding: 10px 0; border-top: 1px solid rgb(255 255 255 / 40%); }
+.v3-rows dd { white-space: nowrap; padding-left: 12px; text-align: right; font-size: 20px; font-weight: 700; }
+.v3-out .v3-say { margin-bottom: 12px; font-weight: 700; }
+
+/* 入力の行 */
+.v3-f { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 16px; padding: 16px 0; border-top: 1px solid var(--border); }
+html .v3-f > label { font-size: 18px; margin: 0; word-break: keep-all; }
+.v3-f .v3-sub { display: block; font-size: 15px; font-weight: 400; line-height: 1.5; color: var(--muted); }
+.v3-v { display: flex; align-items: baseline; gap: 8px; }
+.v3-v i { font-style: normal; min-width: 3.4em; white-space: nowrap; }   /* 「万円 例」の幅。印が消えても箱が動かない */
+.v3-v.is-yen i { min-width: 2.3em; }
+/* 例のままの値（ScreenV3.example）: 単位の隣に「例」、数字は 1 段うすい字 */
+.v3-ex { font-size: 15px; color: var(--muted); margin-left: 4px; }
+html .v3-v input[type="number"] { width: 148px; height: 56px; font-size: 28px; font-weight: 700; text-align: right; border: 2px solid var(--input-border); border-radius: var(--radius); padding: 0 12px; background: var(--bg); appearance: textfield; }
+html .v3-v.is-yen input[type="number"] { width: 204px; }
+html .v3-tool :is(input, select).is-ex { color: var(--ex); }
+.v3-v input::-webkit-inner-spin-button, .v3-v input::-webkit-outer-spin-button { appearance: none; margin: 0; }
+.v3-f > .v3-sub { grid-column: 1 / -1; margin-top: 8px; }   /* 箱のフォーカスの輪が字に触れない間 */
+/* 選ぶ欄: 名前の下に、箱を行の幅いっぱいに */
+.v3-v.is-sel { grid-column: 1 / -1; align-items: center; }
+html .v3-v.is-sel select { flex: 1; min-width: 0; width: 100%; max-width: none; height: 56px; font-size: 18px; font-weight: 700; border: 2px solid var(--input-border); border-radius: var(--radius); padding: 0 12px; background: var(--bg); }
+.v3-v.is-sel i { min-width: 1.4em; }
+/* 畳みの見出しが 2 行になる時は、行の長さを揃える（1 字だけの行を残さない） */
+.v3-opt > summary > span:not(.opt-state) { text-wrap: balance; }
+/* 短い語を選ぶ欄（is-short）: 金額の欄と同じ幅の箱を、名前の右に */
+.v3-v.is-sel.is-short { grid-column: auto; align-items: baseline; }
+html .v3-v.is-sel.is-short select { flex: none; width: 204px; }
+/* 日付・年月の欄: 金額の欄と同じ幅の箱を、右の線を揃えて */
+.v3-v:is(.is-date, .is-short) i { min-width: 2.3em; text-align: right; }
+html .v3-v input:is([type="date"], [type="month"]) { width: 204px; min-width: 0; height: 56px; font-size: 19px; font-weight: 700; border: 2px solid var(--input-border); border-radius: var(--radius); padding: 0 12px; background: var(--bg); }
+/* 2 つから選ぶ欄（.v3-f.is-seg。名前は .flabel、箱は .seg）: 名前の右に、数字の箱と右の線を揃えて */
+.v3-f > .flabel { font-size: 18px; font-weight: 700; }
+.v3-f .seg { flex-wrap: nowrap; }
+.v3-f .seg label { min-height: 48px; white-space: nowrap; font-size: 17px; border: 2px solid var(--input-border); }
+.v3-f .seg label:has(input:checked) { border-color: var(--field-ink); }
+.v3-f .seg input { width: 1.25rem; height: 1.25rem; accent-color: var(--field-ink); }
+.v3-f.is-seg .v3-v { align-items: center; }
+/* 字を入れる欄: 選ぶ欄と同じ箱 */
+html .v3-v.is-sel input[type="text"] { flex: 1; min-width: 0; height: 56px; font-size: 22px; font-weight: 700; border: 2px solid var(--input-border); border-radius: var(--radius); padding: 0 12px; background: var(--bg); }
+/* はい・いいえの欄: 行の全部が押せる。箱は右の端 */
+html .v3-f.is-chk > label { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: var(--tap); cursor: pointer; }
+.v3-f.is-chk input[type="checkbox"] { flex: none; width: 28px; height: 28px; margin-right: 2.3em; accent-color: var(--field-ink); }
+.v3-f input[type="range"] { grid-column: 1 / -1; width: 100%; height: var(--tap); margin: 0; accent-color: var(--field-ink); cursor: pointer; }
+
+/* 入力の後ろ: くわしく入れる・そのほかの節。箱で囲まず、行の間の線だけ */
+.v3-opt { border-top: 1px solid var(--border); }
+.v3-opts { border-bottom: 1px solid var(--border); }
+html .v3-opt > summary { display: flex; align-items: center; gap: 4px 12px; min-height: 60px; padding: 10px 0; font-size: 18px; line-height: 1.45; color: var(--text); cursor: pointer; list-style: none; }
+.v3-opt > summary::-webkit-details-marker { display: none; }
+html .v3-opt > summary::before { content: none; }
+html .v3-opt.about-tool > summary { word-break: keep-all; }   /* 「しくみ」の途中で折らない。折る所は「（」「・」 */
+/* 畳みの中の、もう 1 段の畳み: 印は外と同じ「＋」 */
+html .v3-rest .rels > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: var(--tap); list-style: none; cursor: pointer; }
+.v3-rest .rels > summary::-webkit-details-marker { display: none; }
+html .v3-rest .rels > summary::before { content: none; }
+html .v3-rest .rels > summary::after { content: "＋" / ""; font-weight: 700; }
+html .v3-rest .rels[open] > summary::after { content: "−" / ""; }
+/* 表の字は、語や数字の途中で折らない（全体の overflow-wrap: anywhere は、表では列を 1 字の幅まで縮める） */
+.v3-rest :is(th, td) { overflow-wrap: break-word; }
+/* 途中の計算: 名前の列は、額の列の残りの幅まで縮める（長い語が残りに入らない時だけ、語の途中で折る） */
+.v3-rest #steps th { overflow-wrap: anywhere; }
+/* 額が 3 列の表（住民税の内訳、年度の比べ）: 狭い幅では、上の段に名前と最後の列（計・差）、下の段に残りの 2 つの額 */
+@media screen and (max-width: 559px) {
+  .v3-rest .table-wrap > :is(#breakdown, #cmp), .v3-rest .table-wrap > :is(#breakdown, #cmp) :is(thead, tbody) { display: block; }
+  .v3-rest .table-wrap > :is(#breakdown, #cmp) tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-bottom: 1px solid var(--border); }
+  .v3-rest .table-wrap > :is(#breakdown, #cmp) :is(th, td) { border-bottom: 0; }
+  .v3-rest .table-wrap > :is(#breakdown, #cmp) tr > :is(:first-child, :nth-child(4)) { grid-row: 1; padding-bottom: 0; }
+  .v3-rest .table-wrap > :is(#breakdown, #cmp) td[colspan] { grid-column: 1 / -1; padding-bottom: var(--sp-2); }
+}
+/* 数字の列は、見出しも数字と同じ右寄せ */
+html .v3-rest :is(.cmp, .tbl) thead th:not(:first-child) { text-align: right; }
+html .v3-opt > summary .opt-state { flex: none; max-width: 50%; word-break: keep-all; margin-left: auto; font-size: 15px; font-weight: 400; color: var(--muted); text-align: right; }
+.v3-opt > summary::after { margin-left: auto; }
+.v3-opt > summary .opt-state + *, .v3-opt > summary:has(.opt-state)::after { margin-left: 0; }
+.v3-opt[open] { padding-bottom: 20px; }
+.v3-sec { margin-top: 44px; }
+.v3-sec > h2 { margin-bottom: 12px; }
+.v3-end { margin-top: 32px; }
+.v3-end p + p { margin-top: 4px; }
+.v3-end .is-stale { color: var(--error); }
+
+/* 入力のすぐ後ろの、ほかの頁や声から値を入れる 1 つ */
+:is(.v3-relay, .v3-rest > .voice-box) { margin: 16px 0 20px; }
+:is(.v3-relay, .v3-rest > .voice-box) p { margin-top: 8px; }
+html .v3-rest > .voice-box p { font-size: 15px; line-height: 1.5; color: var(--muted); }
+.v3-opt ul.small { padding-left: 1.3em; }
+#asof-date { white-space: nowrap; }
+/* 答えの理由の一覧と判定の節: 箱で囲まない */
+html .v3-rest .msgs { margin: 20px 0; padding: 0; list-style: none; }
+html .v3-rest .msgs:empty { display: none; }
+html .v3-rest .msgs li { margin: 0; padding: 6px 0; border: 0; background: none; }
+html .v3-rest .judge-box { border: 0; border-top: 1px solid var(--border); border-radius: 0; background: none; padding: 14px 0; }
+
+/* 読み物の頁（使い方・一覧・改定カレンダー。main.v3-read）: 答えの面は無い（yorozu-plans D2013・D2032）。頭の後は h1 → 答えの文（字の段落。面にしない）→ 道具へのリンク → 節。
+   節は箱で囲まず 1px の線で区切る。961px 以上は、左に節の見出し（送る間は残る）、右に本文 */
+.v3-read { padding: 0 var(--gut) 56px; }
+.v3-read > h1 { font-size: clamp(30px, 3.3vw, 46px); line-height: 1.22; letter-spacing: -0.02em; padding: clamp(8px, 3vw, 44px) 0 clamp(12px, 2vw, 28px); }
+html .v3-read > .card { border: 0; border-top: 1px solid var(--border); border-radius: 0; background: none; margin: 0; padding: 24px 0 28px; }
+html .v3-read > p.card { max-width: 40em; border-top: 0; padding: 0 0 8px; text-align: left; }
+.v3-read > p.card > a:only-child { justify-content: flex-start; font-size: 18px; font-weight: 700; }
+.v3-read > .subtitle { font-size: 15px; line-height: 1.65; color: var(--muted); padding-bottom: 24px; }
+html .v3-read .card > h2 { margin: 0 0 12px; padding: 0; border: 0; }
+html .v3-read h3 { font-size: 18px; line-height: 1.5; margin: 24px 0 6px; }
+html .v3-read summary h3 { margin: 0; }
+.v3-read :is(p, li, dt, dd) { max-width: 40em; }
+/* 長い文は行の右の端まで使う（文節で折るのは題・見出し・畳みの名）。日付は途中で折らない */
+.v3-read :is(p, li, dd):not(.link-row) { word-break: normal; line-break: strict; }
+.v3-read :is(p, li, dd) { text-wrap-style: pretty; }
+.v3-read :is(p, li, dd) > code { font-family: inherit; }   /* 式の字も本文の字で */
+.v3-read time { white-space: nowrap; }
+html .v3-read .card :is(ul, ol) { margin: 6px 0 12px; }
+.v3-read li + li { margin-top: 6px; }
+.v3-read .faq dt { margin-top: 20px; }
+.v3-read .faq dt:first-child { margin-top: 0; }
+html .v3-read .faq dt::before { color: inherit; }
+html .v3-read .faq dd { font-size: 1em; color: inherit; padding: 4px 0 16px; }
+.v3-read .faq dd:last-child { border-bottom: 0; }
+html .v3-read .info-list dd { color: inherit; }
+.v3-read :is(th, td) { overflow-wrap: break-word; }
+html .v3-read .tbl tr > :first-child { padding-left: 0; }
+html .v3-read .tbl.num thead th:not(:first-child) { text-align: right; }   /* 数字の列は、見出しも右寄せ */
+.v3-read > p.card:has(> a:only-child) { padding-bottom: 12px; }
+/* 案内・規約（題 → 前置きの段落 → 節） */
+.v3-read > p:not([class]) { padding-bottom: 12px; }
+.v3-read > :is(.lead, .last-updated, .translation-note, .noad) { font-size: 15px; line-height: 1.65; padding-bottom: 12px; margin: 0; }
+.v3-read > .lead { font-size: 17px; }
+.v3-read > .card:empty { display: none; }   /* 配信の時に中身が入る節 */
+html .v3-read [data-keep] { border: 0; background: none; padding: 0; }
+html .v3-read > p[data-keep] { padding-bottom: 20px; }
+html .v3-read ul[data-keep] { padding-left: 1.3rem; }
+html .v3-read a.btn-primary { display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; text-decoration: none; }
+.v3-read dl:not([class]) > dt { font-weight: 700; }
+.v3-read dl:not([class]) > dd { margin-bottom: 12px; }
+/* 目次の 1 行: 節へのリンク */
+.v3-read > .subtitle:has(> a) { line-height: 44px; }
+.v3-read > .subtitle > a { padding-block: 12px; color: inherit; white-space: nowrap; }
+.v3-read:lang(en) > .subtitle > a { white-space: normal; }
+.v3-read caption { text-align: left; }
+/* class の無い表: 線は行の間だけ、字は左寄せ */
+html .v3-read table:not([class]) { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; }
+html .v3-read table:not([class]) :is(th, td) { border: 0; border-bottom: 1px solid var(--border); background: none; padding: 8px 12px 8px 0; text-align: left; vertical-align: top; }
+/* 数字の列: 右寄せ。額と単位の間で折らない */
+html .v3-read .tbl :is(th, td).n { text-align: right; }
+html .v3-read .tbl.num :is(td, tbody th) { white-space: nowrap; }
+html .v3-read .tbl.num.names tbody th { white-space: normal; }
+html .v3-read .tbl.num tbody td { text-align: right; }
+.v3-read .tbl.num :is(th, td):last-child { padding-right: 0; }
+.v3-read tbody th { min-width: 6em; }
+.v3-read :is(.prefs, .num:not(.names), .fit) tbody th { min-width: 0; }
+/* 本文と表の右の端をそろえる（本文は 17px × 40 字） */
+.v3-read :is(.table-wrap, .schedule, .src, .ck, .line-table) { max-width: 680px; }
+/* 折りたたみ: 印は道具の頁と同じ「＋」を右の端に */
+.v3-read details { max-width: 40em; }
+html .v3-read details > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: var(--tap); padding: 8px 0; color: inherit; list-style: none; cursor: pointer; }
+.v3-read details > summary::-webkit-details-marker { display: none; }
+html .v3-read details > summary::before { content: none; }
+html .v3-read details > summary::after { content: "＋" / ""; font-weight: 700; }
+html .v3-read details[open] > summary::after { content: "−" / ""; }
+html .v3-read > details.card { max-width: none; padding: 8px 0; }
+html .v3-read > details.card[open] > summary { border-bottom: 0; margin-bottom: 0; }
+/* 探す窓の無い頭（英語の頁）: 言語の切り替えは右の端 */
+.v3-head > .v3-logo + .v3-lang { grid-column: -2 / -1; }
+/* 一覧の行: 名前（下線つき・18px）。行の間は 1px の線 */
+.v3-read > .card > .calc-list { border-top: 0; }
+html .v3-read .calc-list .name { font-size: 18px; color: inherit; }
+html .v3-read .calc-list { display: block; padding: 0; }
+html .v3-read .calc-list > li { margin: 0; border-bottom: 1px solid var(--border); }
+html .v3-read .calc-list > li > a { display: block; border: 0; border-radius: 0; padding: 12px 0; background: none; }
+html .v3-read .calc-list .name { font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+html .v3-read .calc-list .desc { font-size: 15px; }
+.v3-read > .card > ul:not([class]) { padding-left: 1.3rem; }
+/* 961px 未満は 1 列: 題と見出しを 1 段小さく（長い題が 2 行に収まる） */
+@media (max-width: 960px) {
+  .v3-read > h1 { font-size: 26px; line-height: 1.35; letter-spacing: 0; }
+  html .v3-read h2 { font-size: 22px; }
+  html .v3-read h3 { font-size: 17px; }
+  html .v3-read .tbl:not(.num) td { white-space: normal; }
+  .v3-read tbody th { word-break: normal; }   /* 額の列を先に入れ、名の側を折る */
+  .v3-read :is(.prefs, .src) td { word-break: normal; }
+}
+@media (max-width: 1100px) {
+  html .v3-read .tbl :is(th, td) { font-size: 15px; line-height: 1.5; padding-inline: 3px; }
+}
+/* 字と式の表（.stack）: 列が入らない幅では、行ごとに 名 → 「列の名と中身」（td の data-l）を縦に並べる */
+.v3-read .stack td { overflow-wrap: anywhere; }
+@media screen and (max-width: 1100px) {
+  .v3-read .stack, .v3-read .stack :is(tbody, tr) { display: block; }
+  .v3-read .stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .v3-read .stack tr { padding: 10px 0; border-bottom: 1px solid var(--border); }
+  html .v3-read .stack tbody :is(th, td) { display: block; border: 0; padding: 2px 0; font-size: 15px; text-align: left; white-space: normal; overflow-wrap: anywhere; }
+  .v3-read .stack td[data-l]::before { content: attr(data-l); margin-right: 10px; font-size: 14px; color: var(--muted); }
+}
+/* 数字が 4 列の表（.pairs）: 狭い幅では、名前の行の下に「名と額」の組を 2 つずつ */
+@media screen and (max-width: 800px) {
+  .v3-read .pairs, .v3-read .pairs tbody { display: block; }
+  .v3-read .pairs thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .v3-read .pairs tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+  html .v3-read .pairs tbody :is(th, td) { border: 0; padding: 4px 0; font-size: 15px; }
+  .v3-read .pairs tbody th { grid-column: 1 / -1; }
+  html .v3-read .tbl.pairs tbody td { text-align: left; }
+  .v3-read .pairs td::before { content: attr(data-l); display: block; font-size: 14px; color: var(--muted); }
+}
+/* いちばん狭い幅は、横に送らない事が先。折るのは見出しと文の側で、額（.v3-nb・.num）は折らない */
+@media (max-width: 374px) {
+  .v3-read :is(th, td) { word-break: normal; hyphens: auto; }
+  html .v3-read :is(.tbl, .src) :is(th, td) { font-size: 14px; padding-inline: 2px; }
+  html .v3-read .tbl.num:not(.pairs) :is(th, td) { padding-inline: 0; }
+  html .v3-read .tbl.num:not(.pairs) :is(th, td) + :is(th, td) { padding-left: 4px; }
+  html .v3-read .tbl.num.names:not(.pairs) :is(th, td) + :is(th, td) { padding-left: 8px; }
+  .v3-read .prefs td:last-child { min-width: 5.5em; }
+  html .v3-read .src :is(th, td), html .v3-read .tbl thead th { white-space: normal; }
+  .v3-read :is(.tbl:not(.num, .prefs), .num.names, table:not([class])) tbody th { min-width: 5em; }
+}
+/* 探す窓の無い頭: いちばん狭い幅では、言語の切り替えを 2 段目に */
+@media (max-width: 374px) {
+  .v3-head:not(:has(.yt-search)) { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .v3-head:not(:has(.yt-search)) > .v3-lang { grid-column: 1; justify-self: start; }
+}
+@media screen and (min-width: 961px) {
+  .v3-read { --side: calc((100% - 48px) / 3); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: 48px; align-items: start; }
+  .v3-read > * { grid-column: 2; }
+  .v3-read > :is(h1, section.card, article.card) { grid-column: 1 / -1; }
+  /* 目次の 1 行は、答えの文とリンクの左に */
+  .v3-read > .subtitle { grid-column: 1; grid-row: 2 / span 2; }
+  .v3-read > :is(section, article).card { display: grid; grid-template-columns: subgrid; }
+  .v3-read > :is(section, article).card > * { grid-column: 2; }
+  html .v3-read > .card > h2:not(.visually-hidden) { grid-column: 1; grid-row: 1 / span 200; align-self: start; position: sticky; top: 24px; }
+  .v3-read > .card > h2 + * { margin-top: 0; }
+  .v3-read > .card > p:has(+ .calc-list) { grid-column: 1; }   /* 一覧の頁: 1 文は左、一覧は右 */
+  .v3-read > .card > .calc-list { grid-row: 1; margin-top: -12px; }
+  /* 更新情報: 説明の 2 文は左、一覧は右 */
+  .v3-read > .card:has(> .updates-list) { grid-template-rows: auto auto 1fr; }
+  .v3-read > .card > .updates-list { grid-row: 1 / span 3; margin-top: 0; }
+  .v3-read > .card > .updates-list ~ p { grid-column: 1; }
+}
+
+/* 途中で折らないひとかたまり */
+.v3-nb { white-space: nowrap; }
+
+/* 答えの面が画面の外へ出た間、上端に貼り付く数字 1 行 */
+html .fixed-bar.v3-pin { position: fixed; top: var(--v3-top, 0px); bottom: auto; left: 0; right: 0; z-index: 50; height: 56px; padding: 0; border: 0; background: var(--field); color: #ffffff; }
+html .fixed-bar.v3-pin a { display: flex; align-items: center; max-width: none; height: 56px; margin: 0; padding: 0 var(--gut); font-size: 24px; font-weight: 700; line-height: 1; color: #ffffff; text-decoration: none; white-space: nowrap; overflow: hidden; outline-offset: -4px; }
+
+/* 脚 */
+.v3-foot { border-top: 1px solid var(--border); padding: 20px var(--gut) 32px; color: var(--muted); text-align: left; }
+html body > .v3-foot { font-size: 15px; }
+.v3-foot ul { list-style: none; padding: 0; }
+html .v3-foot nav, html .v3-foot nav ul { display: flex; flex-wrap: wrap; justify-content: flex-start; align-items: center; gap: 0 24px; margin: 0; }
+.v3-foot nav a { display: inline-flex; align-items: center; min-height: var(--tap); min-width: var(--tap); justify-content: flex-start; }
+
+/* トップ: 例の面 3 つと、分野の一覧 */
+.v3-top h1 { font-size: clamp(34px, 5vw, 68px); line-height: 1.22; letter-spacing: -0.02em; padding: clamp(20px, 3.4vw, 44px) var(--gut) clamp(20px, 2.6vw, 36px); }
+.v3-top h1 span { display: inline-block; }
+.v3-now { display: grid; grid-template-columns: 1.25fr 1fr 1fr; }
+html .v3-now a { background: var(--field); color: #ffffff; padding: 26px clamp(20px, 2.4vw, 40px) 24px; display: flex; flex-direction: column; min-height: 270px; min-width: 0; text-decoration: none; outline-offset: -6px; }
+html .v3-now a:first-child { padding-left: var(--gut); }
+.v3-now b { font-size: 22px; line-height: 1.45; }
+.v3-now .v3-if { margin-top: auto; font-size: 18px; }
+.v3-now .v3-n { font-weight: 700; font-size: clamp(38px, 4.3vw, 62px); line-height: 1.1; letter-spacing: -0.03em; white-space: nowrap; }
+.v3-now .v3-n small { font-size: 0.42em; letter-spacing: 0; margin-left: 0.15em; }
+.v3-now .v3-go { margin-top: 14px; font-size: 18px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+@media (hover: hover) { .v3-now a:hover .v3-go { text-decoration-thickness: 3px; } }
+.v3-idx { columns: 3; column-gap: clamp(28px, 4vw, 64px); }
+.v3-idx > section { break-inside: avoid; margin-bottom: 44px; }
+.v3-idx h2 { color: var(--field-ink); padding-bottom: 10px; border-bottom: 4px solid var(--field-ink); }
+.v3-top .yt-cards, .v3-top .yt-dates, .v3-top .yt-first { padding: 0 var(--gut); }
+.v3-top .yt-cards { padding-top: clamp(32px, 5vw, 64px); }
+.v3-top :is(.yt-crows, .yt-urows, .yt-log, .yt-drows) { list-style: none; }
+html .v3-top .yt-crows a { display: block; padding: 11px 0 10px; border-bottom: 1px solid var(--border); text-decoration: none; line-height: 1.45; min-height: var(--tap); }
+.v3-top .yt-cn { display: block; width: fit-content; font-size: 18px; font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.v3-top .yt-cs { display: block; font-size: 15px; line-height: 1.65; color: var(--muted); }
+@media (hover: hover) { .v3-top .yt-crows a:hover .yt-cn { text-decoration-thickness: 3px; } }
+.v3-top .yt-cf { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 24px; }
+.v3-top :is(.yt-cf, .yt-uf, .yt-head) a { display: inline-flex; align-items: center; min-height: var(--tap); font-size: 16px; }
+.v3-top .yt-tag { font-size: 15px; color: var(--muted); }
+/* ほかの道具: 6 つの棚。棚ごとに 3 行と「ほかに N 件」 */
+html .v3-top .yt-layer { font-size: 26px; line-height: 1.35; color: var(--text); margin: 56px 0 32px; padding-bottom: 10px; border-bottom: 4px solid var(--text); }
+.v3-top .yt-shelves { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px clamp(28px, 4vw, 64px); align-items: start; }
+/* 棚は折りたたみ。801px 以上は、閉じた印のままでも中を出す（top.js が open も付ける） */
+.v3-top .yt-fold > summary { list-style: none; cursor: pointer; }
+.v3-top .yt-fold > summary::-webkit-details-marker { display: none; }
+.v3-top h3 { font-size: 20px; line-height: 1.4; padding-bottom: 8px; border-bottom: 1px solid var(--text); }
+.v3-top .yt-more > summary { display: flex; align-items: center; justify-content: space-between; min-height: var(--tap); font-size: 16px; cursor: pointer; list-style: none; }
+.v3-top .yt-more > summary::-webkit-details-marker { display: none; }
+.v3-top .yt-more > summary::after { content: "＋" / ""; }
+.v3-top .yt-more[open] > summary::after { content: "−" / ""; }
+.v3-top .yt-drows { display: flex; flex-wrap: wrap; gap: 0 20px; padding-bottom: 8px; }
+.v3-top .yt-drows a { display: inline-flex; align-items: center; min-height: var(--tap); font-size: 16px; }
+.v3-top :is(.yt-mo, .yt-sp) { display: none; }
+/* 情シス・PC の棚の、ストップボードの今の 1 件（top-stop.js が足す） */
+html .v3-top .yt-ans { display: block; padding: 11px 0 10px; border-bottom: 1px solid var(--border); text-decoration: none; }
+.v3-top .yt-ai { font-size: 15px; color: var(--muted); }
+.v3-top .yt-ao { display: block; font-size: 18px; font-weight: 700; line-height: 1.45; }
+.v3-top .yt-ag { font-size: 15px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+/* これからの改定・更新の記録 */
+.v3-top .yt-dates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px clamp(28px, 4vw, 64px); align-items: start; margin-top: 56px; }
+.v3-top .yt-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 24px; border-bottom: 1px solid var(--text); }
+.v3-top .yt-up h2 { padding-bottom: 9px; border-bottom: 1px solid var(--text); }
+.v3-top :is(.yt-urows, .yt-log) > li { display: grid; grid-template-columns: 6.6em minmax(0, 1fr); gap: 0 12px; align-items: baseline; padding: 10px 0; border-top: 0; border-bottom: 1px solid var(--border); }
+.v3-top :is(.yt-urows, .yt-log) time { font-size: 15px; color: var(--muted); }
+.v3-top .yt-log .yt-note { grid-column: 2; font-size: 15px; color: var(--muted); }
+.v3-top :is(.yt-urows, .yt-log) a { min-height: 24px; }
+.v3-top .yt-first { display: flex; flex-wrap: wrap; align-items: start; gap: 0 32px; margin: 40px 0 56px; }
+.v3-top .yt-quick a, .v3-top .yt-home > summary { display: inline-flex; align-items: center; min-height: var(--tap); font-size: 17px; font-weight: 400; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; cursor: pointer; list-style: none; }
+.v3-top .yt-quick span { margin-left: 12px; font-size: 15px; color: var(--muted); }
+.v3-top .yt-home > summary::-webkit-details-marker { display: none; }
+.v3-top .yt-home p { font-size: 15px; margin-bottom: 8px; }
+
+/* 道具の頁を 2 列にするのは、入力の列で欄の名前が語の途中で折れない幅から（全頁で同じ境い目。screen-v3.js の wide と、各頁の css も 960・961） */
+@media (min-width: 961px) {
+  .v3-tool { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: start; }
+  .v3-tool .v3-first, .v3-tool > form { display: contents; }
+  .v3-tool :is(.v3-first > *, .v3-rest) { grid-column: 1; }
+  .v3-tool :is(h1, .v3-in, .v3-rest) { padding-left: var(--gut); padding-right: clamp(20px, 4vw, 64px); }
+  .v3-tool h1 { padding-top: clamp(20px, 3vw, 44px); padding-bottom: 28px; }
+  .v3-tool .v3-rest:last-child { padding-bottom: 56px; }
+  .v3-tool .v3-first > .v3-out { grid-column: 2; grid-row: 1 / span 60; align-self: stretch; }
+  .v3-stick { position: sticky; top: 0; display: flex; flex-direction: column; min-height: calc(100vh - 88px); padding: clamp(20px, 3vw, 44px) var(--gut) 44px clamp(20px, 4vw, 64px); }
+  .v3-live { flex: 1; display: flex; flex-direction: column; }
+  .v3-live > .v3-bar { margin-top: auto; }
+  /* 帯の無い面は、内訳を数字のすぐ下に置く（余りは面の下へ） */
+  .v3-live > .v3-rows:not(.v3-bar + *) { margin-top: 20px; }
+  .v3-bar + .v3-rows { margin-top: 22px; }
+  .v3-rows[open] > summary { display: none; }
+  /* 数字の下の補足の 1 行: PC は面に、狭い幅は「内訳」の中に出す（面が伸びて、触っている欄が下がらない） */
+  .v3-rows > .v3-narrow { display: none; }
+  .v3-wide:not([hidden]) + .v3-next { margin-top: 8px; }
+  html .fixed-bar.v3-pin { display: none; }
+}
+@media (max-width: 960px) {
+  /* 道具の頁: h1 は面のいちばん上の行（面と同じ地に続けて塗る） */
+  html .v3-tool h1 { background: var(--field); color: #ffffff; font-size: 19px; line-height: 1.45; letter-spacing: 0; padding: 14px var(--gut) 0; }
+  .v3-out { padding: 0 var(--gut) 8px; }
+  html .v3-out .v3-num { font-size: min(68px, 17.4vw); margin: 0 0 10px; }
+  html .v3-out .v3-num[data-len="m"] { font-size: min(52px, 14vw); }
+  html .v3-out .v3-num[data-len="l"] { font-size: min(40px, 10.6vw); }
+  html .v3-out .v3-num[data-len="w"] { font-size: min(64px, 16.4vw); }
+  html .v3-out .v3-num[data-len="t"] { font-size: min(44px, 12vw); line-height: 1.3; }
+  html .v3-out .v3-next { font-size: 18px; line-height: 1.5; }
+  .v3-bar { margin: 8px 0 34px; }
+  .v3-bar.is-two { margin-bottom: 62px; }
+  .v3-bar > div { min-height: 62px; }
+  .v3-bar > div:first-child:not(.is-out) p { padding: 6px 10px; }
+  .v3-bar b { font-size: 18px; }
+  .v3-rows { margin-top: 8px; }
+  html .v3-live > .v3-wide { display: none; }
+  .v3-rows > .v3-narrow { padding-bottom: 10px; }
+  .v3-rows:not(.v3-bar + *) { margin-top: 22px; }   /* 字体が替わっても、数字のコンマが上の線に触れない */
+  .v3-bar + .v3-rows > summary { border-top: 0; }
+  .v3-bar + .v3-rows { margin-top: 0; }
+  .v3-in, .v3-rest { padding: 0 var(--gut); }
+  .v3-in svg { max-width: 520px; }   /* 欄の下の図の字が、欄の名前より大きくならない */
+  .v3-rest:last-child { padding-bottom: 40px; }
+  .v3-f { padding: 10px 0; }
+  .v3-f:first-of-type { border-top: 0; }
+  html .v3-v input[type="number"] { height: 48px; width: 124px; font-size: 24px; }
+  html .v3-v.is-sel select { height: 48px; font-size: 17px; }
+  html .v3-v.is-sel input[type="text"] { height: 48px; font-size: 20px; }
+  html .v3-v input:is([type="date"], [type="month"]) { width: 180px; height: 48px; font-size: 17px; }
+  html .v3-v.is-sel.is-short select { width: 180px; }
+  html .v3-v.is-yen input[type="number"] { width: 180px; }   /* 8 桁（25000000）が入る幅。下の狭い幅も同じ */
+}
+/* 頭とトップの境い目 */
+@media (min-width: 801px) {
+  .v3-top .yt-fold::details-content { content-visibility: visible; display: block; }
+  .v3-top .yt-fold > summary { pointer-events: none; }
+}
+@media (max-width: 800px) {
+  html body { font-size: 16px; }
+  .v3-head { grid-template-columns: 1fr auto; gap: 8px 12px; padding: 6px var(--gut) 14px; min-height: 0; }
+  .v3-head .yt-search { grid-column: 1 / -1; grid-row: 2; }
+  .v3-head .yt-row input, .v3-head .yt-row .yt-go { font-size: 16px; }
+  .v3-head :is(.v3-logo, .v3-lang) { padding: 0; }
+  /* トップ */
+  .v3-top h1 { padding-top: 14px; }
+  .v3-now { grid-template-columns: 1fr; }
+  html .v3-now a, html .v3-now a:first-child { min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 0 12px; padding: 14px var(--gut); }
+  .v3-now b { font-size: 19px; grid-column: 1 / -1; }
+  .v3-now .v3-if { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.45; }
+  .v3-now .v3-n { font-size: min(36px, 10vw); }
+  .v3-now .v3-go { display: none; }
+  .v3-idx { columns: 1; }
+  .v3-top .yt-shelves, .v3-top .yt-dates { grid-template-columns: minmax(0, 1fr); }
+  html .v3-top .yt-layer { margin: 32px 0 0; }
+  .v3-top .yt-shelves { gap: 0; }
+  .v3-top .yt-fold > summary { display: flex; align-items: center; justify-content: space-between; min-height: 60px; border-bottom: 1px solid var(--border); }
+  .v3-top .yt-fold > summary h3 { border: 0; padding: 0; }
+  .v3-top .yt-fold > summary::after { content: "＋" / ""; font-size: 18px; font-weight: 700; }
+  .v3-top .yt-fold[open] > summary::after { content: "−" / ""; }
+  .v3-top .yt-fold[open] { padding-bottom: 20px; }
+}
+@media (max-width: 360px) {
+  html .v3-now a, html .v3-now a:first-child { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 374px) {
+  .v3-head .yt-row input { padding: 0 10px; }
+  .v3-head .yt-row input::placeholder { font-size: 14px; }   /* 探す例の字が切れない */
+  .v3-head .yt-row .yt-go { padding: 0 14px; }
+  html .v3-v input[type="number"] { width: 104px; font-size: 22px; padding: 0 6px; }   /* 名前を 2 行までに収める */
+  .v3-f > .flabel { font-size: 16px; }
+  .v3-f.is-seg > :is(.flabel, .v3-v) { grid-column: 1 / -1; }
+  html .v3-tool :is(.v3-f, .field) select { font-size: 15px; padding: 0 0 0 5px; }   /* 長い選択肢の字が切れない */
+  html .v3-v.is-yen input[type="number"] { width: 146px; font-size: 20px; padding: 0 8px; }
+  html .v3-v input:is([type="date"], [type="month"]), html .v3-v.is-sel.is-short select { width: 146px; font-size: 16px; padding: 0 6px; }
+  html .v3-v input:is([type="date"], [type="month"])::-webkit-calendar-picker-indicator { display: none; }   /* 日付が欠けないよう、印を外す（欄を押すと暦が出る端末の幅） */
+}
+@media (min-width: 801px) and (max-width: 900px) { .v3-now .v3-n { font-size: 32px; } }   /* 7 桁の額と「円」が列に収まる */
+@media (min-width: 801px) and (max-width: 1100px) { .v3-idx { columns: 2; } .v3-top .yt-shelves { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* 名前が長い欄（is-top）: 入力の列が狭い幅では、名前を箱の上の 1 行に、箱は行の幅いっぱいに */
+@media (max-width: 800px), (min-width: 961px) and (max-width: 1239px) {
+  .v3-f.is-top > :is(label, .v3-v) { grid-column: 1 / -1; }
+  html .v3-f.is-top .v3-v.is-yen input[type="number"] { flex: 1; min-width: 0; width: 100%; }
+}
+
+/* いちばん狭い幅: 条件の行が、金利の桁（1% と 1.05%）で 2 行にならない */
+@media (max-width: 359px) {
+  html .v3-out .v3-live > p:first-child { font-size: 16px; }
+  .v3-f { column-gap: 8px; }
+  html .v3-f > label { font-size: 16px; }
+  .v3-v { gap: 6px; }
+  .v3-ex { margin-left: 2px; }
+}
+@media print {
+  html .v3-read :is(code, pre) { background: none; color: inherit; }
+  /* 紙に要らない物: ボタン（図の上の印は残す）・何も入れていない「くわしく」と、行の右の字で足りる「くわしく」（print-state）の中・空の欄 */
+  .v3-relay, .v3-rest > .voice-box, .v3-tool button:not(.mark), .v3-tool [role="tablist"] { display: none !important; }
+  .v3-opt:is(.is-none, .print-state) > :not(summary) { display: none !important; }
+  .v3-tool :is(.field, .v3-f):has(input:is(:placeholder-shown, .is-blank)) { display: none !important; }
+  .v3-tool :is(.field, .v3-f, tr, .chart, .rate-fig), .v3-idx li { break-inside: avoid; }
+  .v3-read { padding: 0; }
+  html .v3-read > h1 { font-size: 20pt; padding: 0 0 8pt; }
+  html .v3-read h2 { font-size: 14pt; }
+  html .v3-read h3 { font-size: 11pt; margin: 8pt 0 2pt; }
+  html .v3-read > .card { padding: 8pt 0; }
+  .v3-read :is(h2, h3, .faq dt, summary) { break-after: avoid; }
+  .v3-read :is(tr, li, .faq dd) { break-inside: avoid; }
+  html .v3-read details > summary::after { content: none; }
+  .v3-read > p:has(> a[href="./"]:only-child) { display: none; }
+  .v3-opt.changes { break-inside: avoid; }
+  .v3-sec > h2, .v3-rest summary { break-after: avoid; }
+  .v3-end { margin-top: 8pt; }
+  .v3-end .link-row, .v3-top .yt-first { display: none; }
+  .v3-top .yt-fold::details-content { content-visibility: visible; display: block; }
+  .v3-top .yt-fold > summary::after, .v3-top .yt-more > summary { content: none; display: none; }
+  html .v3-rest :is(.v3-opt, .rels, [open]) > summary::after { content: none; }
+  .v3-head .yt-search, .v3-lang, .v3-f input[type="range"], .v3-pin, .v3-foot { display: none !important; }
+  :root { --bg: #ffffff; --bg-2: #f1f3f5; --card: #ffffff; --text: #14181b; --muted: #4d565d; --border: #cfd5da; --input-border: #6b7782; --field-ink: var(--field); --ex: #6b7680; }
+  html body { font-size: 11pt; background: #ffffff; color: #14181b; }
+  .v3-head { display: block; padding: 0 0 8pt; min-height: 0; }
+  .v3-tool, .v3-tool .v3-first, .v3-tool > form { display: block; }
+  html .v3-tool h1 { background: none; color: #14181b; font-size: 20pt; padding: 0 0 8pt; }
+  .v3-tool :is(.v3-in, .v3-rest) { padding-left: 0; padding-right: 0; }
+  .v3-out { background: none; border-top: 4px solid var(--field); color: #14181b; padding: 8pt 0; break-inside: avoid; }
+  .v3-stick { position: static; display: block; min-height: 0; padding: 0; }
+  .v3-live { display: block; }
+  .v3-out :is(p, dt, dd, summary, b) { color: #14181b; }
+  html .v3-out .v3-num, html .v3-out .v3-num[data-len] { font-size: 36pt; margin: 0 0 6pt; }
+  .v3-bar { border: 1px solid #14181b; margin: 8pt 0 26pt; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .v3-bar.is-two { margin-bottom: 47pt; }
+  .v3-bar > div { min-height: 40pt; }
+  .v3-bar > div:first-child { background: #ffffff; color: #14181b; }
+  .v3-bar > div:last-child { background: #ececec; border-left: 1px solid #14181b; }
+  .v3-out .v3-bar > :is(.is-out, :last-child) p { color: #14181b; }
+  .v3-rows > summary { display: none; }
+  .v3-rows::details-content { content-visibility: visible; display: block; }
+  .v3-rows :is(dt, dd) { border-top-color: #cfd5da; padding: 3pt 0; }
+  .v3-f { padding: 4pt 0; }
+  html .v3-v input:is([type="number"], [type="date"], [type="month"]) { height: auto; font-size: 14pt; }
+  html .v3-v input:is([type="date"], [type="month"])::-webkit-calendar-picker-indicator { display: none; }
+  .v3-top h1 { padding: 0 0 8pt; font-size: 24pt; }
+  .v3-now { grid-template-columns: 1fr 1fr 1fr; gap: 12pt; }
+  html .v3-now a, html .v3-now a:first-child { display: flex; align-items: flex-start; background: none; color: #14181b; border-top: 4px solid var(--field); min-height: 0; padding: 6pt 0; }
+  .v3-now .v3-n { font-size: 20pt; }
+  .v3-idx { columns: 3; }
+  .v3-top .yt-cf, .v3-top .yt-cf a { min-height: 0; margin-bottom: 0; padding-bottom: 0; }
+  .v3-top .yt-dates { margin-top: 0; }
+  .v3-top .yt-shelves { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12pt 16pt; }
+  .v3-top :is(.yt-cards, .yt-dates) { padding-left: 0; padding-right: 0; }
+}

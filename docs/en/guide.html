@@ -75,20 +75,22 @@
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../skin-v3.css">
 </head>
 <body>
 
-  <header class="app-header">
-    <h1>How to use ADSearch</h1>
-    <p class="subtitle">Loading, when it will not load, and FAQ</p>
-    <p class="lang-switch"><a href="../guide.html" hreflang="ja" lang="ja">日本語</a></p>
+  <header class="v3-head">
+    <a class="v3-logo" href="../../en/">yorozu-craft</a>
+    <a class="v3-lang" href="../guide.html" lang="ja" hreflang="ja">日本語</a>
   </header>
 
-  <main class="app-main">
+  <main class="v3-read">
 
+    <h1>How to use ADSearch</h1>
     <p class="card">ADSearch is a PowerShell module for searching AD without RSAT. It uses only .NET's System.DirectoryServices (ADSI/LDAP) and runs as an ordinary domain user on a domain-joined Windows machine. It never changes anything in AD: every exported command only gets, searches or runs a self-test. To load it, unzip the ZIP and run Import-Module with ADSearch.psd1.</p>
 
-    <p class="card" style="text-align:center"><a href="./">▶ Download ADSearch</a></p>
+    <p class="card"><a href="./">Download ADSearch</a></p>
+    <p class="subtitle"><a href="#howto">Loading</a>, <a href="#faq">when it will not load</a>, and <a href="#faq">FAQ</a></p>
 
     <section class="card content" id="howto" aria-labelledby="h-howto">
       <h2 id="h-howto">How to use ADSearch</h2>
@@ -146,7 +148,7 @@ Import-ADSearch -Path 'C:\tools\ADSearch'</code></pre>
 
   </main>
 
-  <footer class="app-footer">
+  <footer class="v3-foot">
     <nav class="footer-nav" aria-label="Footer">
       <ul>
         <li><a href="../../en/">yorozu-craft</a></li>
