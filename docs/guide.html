@@ -62,18 +62,27 @@
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./skin-v3.css">
 </head>
 <body>
 
-  <header class="app-header">
-    <h1>ADSearch の使い方</h1>
-    <p class="subtitle">読み込み・読み込めないとき・よくある質問</p>
-    <p class="lang-switch"><a href="./en/guide.html" hreflang="en" lang="en">English</a></p>
+  <header class="v3-head">
+    <a class="v3-logo" href="../">yorozu-craft</a>
+    <div class="yt-search" role="search" data-base="/" data-lazy>
+      <label for="yt-q" class="visually-hidden">何に困っていますか</label>
+      <div class="yt-row"><input id="yt-q" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="yt-q-list" autocomplete="off" enterkeyhint="go" placeholder="親の医療費が高い、年末調整"><button type="button" class="yt-go">探す</button></div>
+      <ul id="yt-q-list" role="listbox" aria-label="道具の候補" hidden></ul>
+      <p class="yt-status visually-hidden" aria-live="polite"></p>
+      <p class="yt-empty" hidden>見つかりません。<a href="/all/">すべての道具を見る</a></p>
+    </div>
+    <a class="v3-lang" href="./en/guide.html" lang="en" hreflang="en">English</a>
   </header>
 
-  <main class="app-main">
+  <main class="v3-read">
 
-    <p class="card" style="text-align:center"><a href="./">▶ ADSearch のダウンロードはこちら</a></p>
+    <h1>ADSearch の使い方</h1>
+    <p class="card"><a href="./">ADSearch のダウンロードはこちら</a></p>
+    <p class="subtitle"><a href="#howto">読み込み</a>・<a href="#faq">読み込めないとき</a>・<a href="#faq">よくある質問</a></p>
 
     <section class="card content" id="howto" aria-labelledby="h-howto">
       <h2 id="h-howto">使い方</h2>
@@ -127,7 +136,7 @@ Import-ADSearch -Path 'C:\tools\ADSearch'</code></pre>
 
   </main>
 
-  <footer class="app-footer">
+  <footer class="v3-foot">
     <nav class="footer-nav" aria-label="フッターナビゲーション">
       <ul>
         <li><a href="../">yorozu-craft トップ</a></li>
@@ -141,6 +150,7 @@ Import-ADSearch -Path 'C:\tools\ADSearch'</code></pre>
     <p>&copy; 2026 yorozu-craft. All rights reserved.</p>
   </footer>
 
+  <script src="./screen-v3.js"></script>
   <!-- Cloudflare Web Analytics（Cookie を使わないアクセス解析） --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b79bf821e1fd4b6683866d493b1de426"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
