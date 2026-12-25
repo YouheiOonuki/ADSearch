@@ -360,7 +360,7 @@ html .v3-read .calc-list .desc { display: block; margin-top: 4px; font-size: 15p
 /* 出力を作る画面（印刷・変換。main.v3-make）: 題と面（出来上がる物の 1 行 .v3-made、添える 1 行 .v3-by、主のボタン 1 つ）→ 主な入力（.v3-set）→ 出来上がりの見本（.v3-sample）→ 折りたたみの設定（.v3-fold）→ そのほか（.v3-rest）。
    800px 以上は、左に入力と設定、右に見本。面は上の幅いっぱい。狭い幅では面の下に入力が来るので、面の高さは中の字が替わっても変えない（打つ間に欄が動かない） */
 @media screen {
-  .v3-make > h1 { background: var(--field); color: #ffffff; font-size: 19px; line-height: 1.45; padding: 14px var(--gut) 0; }
+  .v3-make > h1 { background: var(--field); color: #ffffff; font-size: 19px; line-height: 1.45; padding: 14px var(--gut) 2px; margin-bottom: -2px; }   /* 下の 2px は面と重ねる（拡大・縮小の時に、境に細い線が出ない） */
   .v3-make .v3-out { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 40px; padding: 4px var(--gut) 20px; }
   .v3-make .v3-say2 { min-height: 68px; min-width: 0; }
   .v3-make .v3-made { font-size: min(28px, 7.4vw); font-weight: 700; line-height: 1.35; letter-spacing: -0.02em; }
@@ -548,6 +548,7 @@ html .v3-top .yt-ans { display: block; padding: 11px 0 10px; border-bottom: 1px 
   html .v3-v.is-sel.is-short select { width: 180px; }
   html .v3-v.is-yen input[type="number"] { width: 180px; }   /* 8 桁（25000000）が入る幅。下の狭い幅も同じ */
 }
+@media screen and (max-width: 960px) { html .v3-tool h1 { padding-bottom: 2px; margin-bottom: -2px; } }   /* .v3-make の h1 と同じ重ね */
 /* 頭とトップの境い目 */
 @media (min-width: 801px) {
   .v3-top .yt-fold::details-content { content-visibility: visible; display: block; }
