@@ -475,11 +475,6 @@ html .v3-top .yt-layer { font-size: 26px; line-height: 1.35; color: var(--text);
 .v3-top .yt-drows { display: flex; flex-wrap: wrap; gap: 0 20px; padding-bottom: 8px; }
 .v3-top .yt-drows a { display: inline-flex; align-items: center; min-height: var(--tap); font-size: 16px; }
 .v3-top :is(.yt-mo, .yt-sp) { display: none; }
-/* 情シス・PC の棚の、ストップボードの今の 1 件（top-stop.js が足す） */
-html .v3-top .yt-ans { display: block; padding: 11px 0 10px; border-bottom: 1px solid var(--border); text-decoration: none; }
-.v3-top .yt-ai { font-size: 15px; color: var(--muted); }
-.v3-top .yt-ao { display: block; font-size: 18px; font-weight: 700; line-height: 1.45; }
-.v3-top .yt-ag { font-size: 15px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 /* これからの改定・更新の記録 */
 .v3-top .yt-dates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px clamp(28px, 4vw, 64px); align-items: start; margin-top: 56px; }
 .v3-top .yt-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 24px; border-bottom: 1px solid var(--text); }

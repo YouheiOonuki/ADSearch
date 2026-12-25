@@ -147,5 +147,5 @@
   box.addEventListener('pointerenter', load);
   // 読み終わる前に押したら、読み終わった時に 1 回だけ探す
   go.addEventListener('click', function () { if (state !== 2) { want = true; load(); } });
-  input.addEventListener('keydown', function (e) { if (e.key === 'Enter' && state !== 2) { e.preventDefault(); want = true; load(); } });
+  input.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229 && state !== 2) { e.preventDefault(); want = true; load(); } });
 })(typeof window !== 'undefined' ? window : globalThis);
